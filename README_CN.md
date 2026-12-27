@@ -1,5 +1,7 @@
 # MangoPeel
 
+**Decky 商店版：** 本分支延续 [Gawah/MangoPeel](https://github.com/Gawah/MangoPeel) 原版插件，原作者 Gawah（yxx），由 honjow 维护。与 SKOS 开发分支独立。
+
 [![GitHub downloads](https://img.shields.io/github/downloads/Gawah/MangoPeel/total?color=green&logo=github)](https://github.com/Gawah/MangoPeel/releases)
 [![GitHub forks](https://img.shields.io/github/forks/Gawah/MangoPeel?color=green&logo=github)](https://github.com/Gawah/MangoPeel/forks)
 
@@ -24,4 +26,4 @@ MangoPeel是一款steamdeck插件用于[decky-loader](https://github.com/SteamDe
 - [ ] 允许自定义添加参数
 
 ## issues
-   遇到任何问题，请在[issues](https://github.com/Gawah/MangoPeel/issues)提交
+   遇到任何问题，请在[issues](https://github.com/honjow/MangoPeel/issues)提交

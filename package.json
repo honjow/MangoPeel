@@ -1,16 +1,16 @@
 {
   "name": "MangoPeel",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "A decky plugin for custom performance monitoring style.",
   "type": "module",
   "scripts": {
     "build": "shx rm -rf dist && rollup -c",
     "watch": "rollup -c -w",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/*.test.cjs"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Gawah/MangoPeel.git"
+    "url": "git+https://github.com/honjow/MangoPeel.git"
   },
   "keywords": [
     "decky",
@@ -21,14 +21,20 @@
     "mangoapp"
   ],
   "author": "yxx",
+  "maintainers": [
+    {
+      "name": "honjow",
+      "url": "https://github.com/honjow"
+    }
+  ],
   "license": "BSD-3-Clause",
   "bugs": {
-    "url": "https://github.com/Gawah/MangoPeel/issues"
+    "url": "https://github.com/honjow/MangoPeel/issues"
   },
-  "homepage": "https://github.com/Gawah/MangoPeel#readme",
+  "homepage": "https://github.com/honjow/MangoPeel/tree/store#readme",
   "devDependencies": {
     "@decky/rollup": "^1.0.1",
-    "@decky/ui": "^4.10.6",
+    "@decky/ui": "^5.0.4",
     "@types/color": "^4.2.0",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.1",

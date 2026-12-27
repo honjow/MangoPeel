@@ -1,31 +1,53 @@
-import { findModuleChild, sleep } from "@decky/ui";
+import * as DeckyUI from "@decky/ui";
 import { Backend } from "./backend";
 
 export class prefStore{
     private static perfStore: any;
     //private static disableCallBack: number;
-    public static async init(){
-        try{
-            var perfStoreClass;
-            var count = 0;
-            while(!this.perfStore){
-                perfStoreClass = findModuleChild((m: any) => {
-                    if (typeof m !== "object") return undefined;
-                    for (let prop in m) {
-                      if (m[prop]?.prototype?.SetFPSLimit) return m[prop];
-                    }
-                  });
-                this.perfStore = perfStoreClass?.Get();
-                await sleep(100);
-                count++;
-                if(count>=10){
-                    console.error("获取perfStore失败")
-                }
-            }
-        }catch(e){
-            console.error(e)
+    // Steam's ESM client exposes the instantiated store here. The older
+    // webpack client can still resolve its class through Decky's module search.
+    private static resolvePerfStore() {
+        const current = (window as Window & { SystemPerfStore?: any }).SystemPerfStore;
+        if (typeof current?.SetPerfOverlayLevel === "function" &&
+            typeof current?.SetFPSLimit === "function") {
+            return current;
         }
 
+        const isPerfStoreClass = (candidate: any) =>
+            typeof candidate?.prototype?.SetFPSLimit === "function" &&
+            typeof candidate?.prototype?.SetPerfOverlayLevel === "function" &&
+            typeof candidate?.Get === "function";
+
+        // findVar is only available in the ESM-aware frontend library; keep the
+        // webpack finder for older Decky installations.
+        if (typeof DeckyUI.findVar === "function") {
+            try {
+                const scoped = DeckyUI.findVar(isPerfStoreClass);
+                if (scoped) return scoped.Get();
+            } catch (error) {
+                console.debug("[MangoPeel] Scoped performance store search unavailable", error);
+            }
+        }
+        const exported = DeckyUI.findModuleChild?.((m: any) => {
+            if (!m || typeof m !== "object") return undefined;
+            return Object.values(m).find(isPerfStoreClass);
+        });
+        return exported?.Get();
+    }
+
+    public static async init() {
+        // A missing/initializing store must not block Config/Backend/Settings
+        // initialization indefinitely. The existing backend fallback remains.
+        for (let attempt = 0; attempt < 10; attempt++) {
+            try {
+                this.perfStore = this.resolvePerfStore();
+                if (this.perfStore) return;
+            } catch (error) {
+                console.debug("[MangoPeel] Performance store not ready", error);
+            }
+            if (attempt < 9) await DeckyUI.sleep(100);
+        }
+        console.warn("[MangoPeel] Performance store unavailable; using backend overlay detection");
     }
 
     public static getPerfStore(){
@@ -95,7 +117,7 @@ export class prefStore{
             count++;
             if(!this.perfStore||!this.perfStore?.SetPerfOverlayLevel){
                 result=false;
-                sleep(100);
+                await DeckyUI.sleep(100);
                 continue;
             }
             var target=0;
@@ -128,7 +150,7 @@ export class prefStore{
                 break;
             }catch{
                 result=false;
-                sleep(100);
+                await DeckyUI.sleep(100);
                 continue;
             }
         }

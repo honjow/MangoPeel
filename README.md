@@ -1,5 +1,7 @@
 # MangoPeel
 
+**Decky Store:** This branch continues the original [Gawah/MangoPeel](https://github.com/Gawah/MangoPeel) plugin, originally authored by Gawah (yxx) and maintained by honjow. It is kept separate from the SKOS development branch.
+
 [![GitHub downloads](https://img.shields.io/github/downloads/Gawah/MangoPeel/total?color=green&logo=github)](https://github.com/Gawah/MangoPeel/releases)
 [![GitHub forks](https://img.shields.io/github/forks/Gawah/MangoPeel?color=green&logo=github)](https://github.com/Gawah/MangoPeel/forks)
 
@@ -23,4 +25,4 @@ MangoPeel is a Steam Deck plugin used for [decky-loader](https://github.com/Stea
 - [ ] Allow adding custom parameters
 
 ## issues
-   If you encounter any problems, please submit them through [issues](https://github.com/Gawah/MangoPeel/issues).
+   If you encounter any problems, please submit them through [issues](https://github.com/honjow/MangoPeel/issues).

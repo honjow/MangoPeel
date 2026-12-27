@@ -45,11 +45,11 @@ export class RunningApps {
   }
 
   static active() {
-    return Router.MainRunningApp?.appid || DEFAULT_APP;
+    return String(Router?.MainRunningApp?.appid ?? DEFAULT_APP);
   }
 
   static active_appInfo() {
-    return Router.MainRunningApp as unknown as AppOverviewExt || null;
+    return Router?.MainRunningApp as unknown as AppOverviewExt || null;
   }
 }
 
